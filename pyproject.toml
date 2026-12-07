@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schemanid"
+version = "0.1.0"
+description = "SchemaNID: a schema-aware attention architecture for network intrusion detection"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Motasim Abid" },
+  { name = "Mahmudul Hasan" },
+  { name = "Muhammad Shafayat Oshman" },
+]
+keywords = ["network intrusion detection", "cross-domain", "heterogeneous schemas", "attention", "pytorch"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+]
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "scikit-learn>=1.4,<2",
+  "torch>=2.2,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/MotasimAbid19/SchemaNID"
+
+[tool.setuptools]
+packages = ["schemanid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

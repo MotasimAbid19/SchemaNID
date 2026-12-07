@@ -33,9 +33,9 @@ def predict_probabilities(
     target = torch.device(device)
     model = model.to(target).eval()
     dataset = TensorDataset(
-        torch.from_numpy(values).float(),
-        torch.from_numpy(present).float(),
-        torch.from_numpy(schema_ids).long(),
+        torch.tensor(values, dtype=torch.float32),
+        torch.tensor(present, dtype=torch.float32),
+        torch.tensor(schema_ids, dtype=torch.int64),
     )
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
     probabilities: list[np.ndarray] = []

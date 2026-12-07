@@ -1,6 +1,14 @@
 # SchemaNID
 
+[![tests](https://github.com/MotasimAbid19/SchemaNID/actions/workflows/tests.yml/badge.svg)](https://github.com/MotasimAbid19/SchemaNID/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+
 **SchemaNID: A Schema-Aware Attention Architecture for Network Intrusion Detection**
+
+Motasim Abid, Mahmudul Hasan, and Muhammad Shafayat Oshman, North South University, Dhaka, Bangladesh.
+
+> Accepted and presented at the **2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)**, Manado, Indonesia, December 3–5, 2026. See [Citation](#citation).
 
 SchemaNID is a schema-aware neural architecture for binary, flow-based network
 intrusion detection. It represents every available feature as a token that
@@ -60,17 +68,26 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-Then install the dependencies and run the example:
+Then install the package and run the example:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -e ".[test]"
 python example.py
+```
+
+`python -m pip install -r requirements.txt` installs only the dependencies, if you prefer
+to run the code from the repository folder. To install the package directly from
+GitHub:
+
+```bash
+python -m pip install git+https://github.com/MotasimAbid19/SchemaNID.git
 ```
 
 `example.py` builds two heterogeneous schemas and performs a forward pass. It
 is an architecture check, not a trained intrusion detector.
 
-To run the smoke tests, install `pytest` and run `python -m pytest`.
+To run the smoke tests, run `python -m pytest`. The same tests run on GitHub
+Actions for every push.
 
 Minimal use in your own code:
 
@@ -284,6 +301,8 @@ SchemaNID/
 │   └── evaluation.py       # Prediction and metrics
 ├── example.py              # Small architecture example
 ├── tests/                  # Smoke tests (python -m pytest)
+├── .github/workflows/      # GitHub Actions test run
+├── pyproject.toml          # Package metadata (pip install)
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
@@ -303,9 +322,20 @@ SchemaNID/
 
 ## Citation
 
-Please cite the associated paper (2026 IEEE International Conference on
-Communication, Networks and Satellite, COMNETSAT) and this repository.
-Citation metadata is in [`CITATION.cff`](CITATION.cff).
+If you use SchemaNID, please cite the paper:
+
+```bibtex
+@inproceedings{abid2026schemanid,
+  title     = {{SchemaNID}: A Schema-Aware Attention Architecture for Network Intrusion Detection},
+  author    = {Abid, Motasim and Hasan, Mahmudul and Oshman, Muhammad Shafayat},
+  booktitle = {2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)},
+  address   = {Manado, Indonesia},
+  year      = {2026}
+}
+```
+
+Page numbers and the DOI will be added when the paper appears in IEEE Xplore.
+Citation metadata for this software repository is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
