@@ -72,11 +72,12 @@ def _loader(
     balanced: bool,
     seed: int,
 ) -> DataLoader:
+    # torch.tensor copies the arrays, so read-only NumPy inputs are safe.
     dataset = TensorDataset(
-        torch.from_numpy(values).float(),
-        torch.from_numpy(present).float(),
-        torch.from_numpy(labels).float(),
-        torch.from_numpy(schema_ids).long(),
+        torch.tensor(values, dtype=torch.float32),
+        torch.tensor(present, dtype=torch.float32),
+        torch.tensor(labels, dtype=torch.float32),
+        torch.tensor(schema_ids, dtype=torch.int64),
     )
     sampler = None
     if balanced:
