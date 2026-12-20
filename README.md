@@ -9,6 +9,8 @@
 Motasim Abid, Mahmudul Hasan, and Muhammad Shafayat Oshman, North South University, Dhaka, Bangladesh.
 
 > Accepted and presented at the **2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)**, Manado, Indonesia, December 3–5, 2026. See [Citation](#citation).
+>
+> **Slides:** [SchemaNID talk at COMNETSAT 2026 (PDF)](assets/SchemaNID_COMNETSAT2026_slides.pdf)
 
 SchemaNID is a schema-aware neural architecture for binary, flow-based network
 intrusion detection. It represents every available feature as a token that
@@ -292,7 +294,7 @@ significant effects.
 
 ```text
 SchemaNID/
-├── assets/                 # Architecture and paper-result figures
+├── assets/                 # Architecture and result figures, conference slides (PDF)
 ├── results/                # Final manuscript result tables
 ├── schemanid/
 │   ├── model.py            # Schema-aware attention architecture
